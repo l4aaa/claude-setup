@@ -9,11 +9,14 @@ export const exec = (bin, args) => spawnSync(bin, args, { encoding: 'utf8' });
 
 export function findClaude() {
   if (exec('claude', ['--version']).status === 0) return 'claude';
-  const base = join(process.env.LOCALAPPDATA ?? '', 'Claude-Data');
   const list = (dir) => (existsSync(dir) ? readdirSync(dir) : []);
   const numeric = (a, b) => b.localeCompare(a, undefined, { numeric: true });
-  for (const profile of list(base)) {
-    const versions = join(base, profile, 'claude-code');
+  const profiles = join(process.env.LOCALAPPDATA ?? '', 'Claude-Data');
+  const roots = [
+    join(process.env.APPDATA ?? '', 'Claude', 'claude-code'),
+    ...list(profiles).map((profile) => join(profiles, profile, 'claude-code')),
+  ];
+  for (const versions of roots) {
     for (const version of list(versions).sort(numeric)) {
       for (const build of list(join(versions, version))) {
         const exe = join(versions, version, build, 'claude.exe');
