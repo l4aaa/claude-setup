@@ -18,7 +18,6 @@
 - Keep commits small and focused; explain why in the message.
 
 ## Safety
-- Never read, write, or print `.env` files, private keys, or credentials. If one is needed, ask the user.
 - Ask before destructive or hard-to-reverse actions.
 
 ## Per-project checks
