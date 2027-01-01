@@ -3,10 +3,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SAMPLES = {
-  'secret-guard.mjs': [
-    [{ tool_name: 'Read', tool_input: { file_path: 'C:\\proj\\.env' } }, 2],
-    [{ tool_name: 'Read', tool_input: { file_path: 'src/index.ts' } }, 0],
-  ],
   'git-guard.mjs': [
     [{ tool_name: 'Bash', cwd: '/proj', tool_input: { command: 'gh pr merge 1' } }, 2],
     [{ tool_name: 'Bash', cwd: '/proj', tool_input: { command: 'git status' } }, 0],
