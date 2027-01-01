@@ -3,7 +3,7 @@
 My Claude Code setup: a plugin marketplace plus global config, kept in sync across devices.
 
 - `.claude-plugin/marketplace.json` — marketplace `l4aaa-toolkit`
-- `plugins/guardrails` — hooks that block access to secrets and risky git operations (merging, pushing to main, force-push, destructive deletes)
+- `plugins/guardrails` — hooks that block risky git operations (merging, pushing to main, force-push, destructive deletes)
 - `config/CLAUDE.md`, `config/settings.json` — global instructions and settings, copied to `~/.claude`
 
 ## Install on a device
